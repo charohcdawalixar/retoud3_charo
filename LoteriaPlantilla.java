@@ -2,7 +2,7 @@ package ud3.reto;
 
 
 import java.util.Scanner;
-
+import java.util.Random;
 
 //Excepción propia
 class GordoException extends Exception {
@@ -10,11 +10,20 @@ class GordoException extends Exception {
 }
 
 public class LoteriaPlantilla {	
-	
+	Random ran = new Random();
 	//devuelve un array de tamaño numBolas con todos los números del sorteo
 	public static int[] creaBomboNumeros(int numBolas) {
-		//COMPLETAR
-	}
+		//COMPLETAR CHC
+
+			int maxBolas=99999;
+			int nummero=0;
+			int [] num1 = new int[maxBolas];
+			for (int i=0;i<=maxBolas;i++) {
+				num1(i);
+			}
+			return num1;
+		}
+	
 	
 	//devuelve un array de tamaño numPremios con todos los premios del sorteo
 	public static String[] creaBomboPremios(int numPremios) {
@@ -23,7 +32,7 @@ public class LoteriaPlantilla {
 		bomboPremios[0]="PRIMER PREMIO";  // gordo de navidad
 		bomboPremios[1]="SEGUNDO PREMIO";	// un segundo premio
 		
-		//COMPLETAR
+		//COMPLETAR MARIO
 		
 		// un tercer premio
 		// dos cuartos premios
@@ -41,10 +50,10 @@ public class LoteriaPlantilla {
 	public static int dameNumero(int[] bombo) {
 		
 		int numAgraciado = (int) (Math.random()*bombo.length);
-
+		num1(i)=ran.nextInt(numBolas);
 		// si el número ya había salido, generamos otro al azar
 
-		//COMPLETAR
+		//COMPLETAR CHEMA
 		
 		// marcamos el número que ha salido con -1 para que no vuelva a salir
 		bombo[numAgraciado]=-1;
@@ -75,8 +84,16 @@ public class LoteriaPlantilla {
 	public static String heSidoAgraciado(String[] numerosSorteo, String[] premiosSorteo, String miDecimo){
 		String premio="Número no premiado"; //valor por defecto
 			
-		//COMPLETAR
-
+		//COMPLETAR CHC
+		
+		if(miDecimo.equals(numerosSorteo)) {
+			premio= "Agraciado con: " + premiosSorteo;
+			System.out.println(premio);
+		} else if(!miDecimo.equals(numerosSorteo)) {
+			premio="Número no premiado";
+			System.out.println(premio);
+		}
+		return premio;
 	}
 	
 	
